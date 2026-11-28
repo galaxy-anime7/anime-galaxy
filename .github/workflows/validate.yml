@@ -23,6 +23,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Check browser JavaScript syntax
+        run: node --check assets/js/player.js && node --check assets/js/admin-upload.js
       - name: Type-check Pages Functions
         run: npm run typecheck
       - name: Validate D1 migration with SQLite
