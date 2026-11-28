@@ -28,7 +28,7 @@ export async function listTitles(request, env, table, columns) {
 
   if (q) {
     const pattern = `%${escapeLike(q)}%`;
-    where.push("(title_ar LIKE ? ESCAPE '\\\\' OR title_original LIKE ? ESCAPE '\\\\' OR synopsis LIKE ? ESCAPE '\\\\')");
+    where.push("(title_ar LIKE ? ESCAPE '\\' OR title_original LIKE ? ESCAPE '\\' OR synopsis LIKE ? ESCAPE '\\')");
     params.push(pattern, pattern, pattern);
   }
 
