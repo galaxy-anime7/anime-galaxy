@@ -49,7 +49,7 @@ async function verifySignature(request: Request, rawBody: string, secret: string
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const rawBody = await request.text();
-  if (!await verifySignature(request, rawBody, env.STREAM_WEBHOOK_SECRET)) {
+  if (!env.STREAM_WEBHOOK_SECRET || !await verifySignature(request, rawBody, env.STREAM_WEBHOOK_SECRET)) {
     return json({ error: "توقيع الإشعار غير صالح" }, 401);
   }
 
@@ -62,7 +62,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!event.uid || !event.status?.state) return json({ ok: true });
 
   const state = event.status.state;
-  const percent = Math.max(0, Math.min(100, Number(event.status.pctComplete || 0)));
+  const parsedPercent = Number(event.status.pctComplete || 0);
+  const percent = Number.isFinite(parsedPercent) ? Math.max(0, Math.min(100, parsedPercent)) : 0;
   const isReady = state === "ready" && event.readyToStream === true && percent >= 100;
   const uploadStatus = isReady ? "ready" : state === "error" ? "error" : "processing";
 
@@ -77,7 +78,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     percent,
     event.status.errorReasonCode || null,
     event.status.errorReasonText || null,
-    event.uid
+    event.uid,
+    uploadStatus
   ).run();
 
   return json({ ok: true });
