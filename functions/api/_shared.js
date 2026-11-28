@@ -32,7 +32,7 @@ export async function listTitles(request, env, table, columns) {
     params.push(pattern, pattern, pattern);
   }
 
-  if (year && /^\\d{4}$/.test(year)) {
+  if (year && /^\d{4}$/.test(year)) {
     where.push("release_year = ?");
     params.push(Number(year));
   }
