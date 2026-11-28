@@ -10,7 +10,7 @@ const setMessage = (text) => { message.textContent = text; };
 
 async function loadEpisodes() {
   try {
-    const response = await fetch("/api/admin/episodes", { credentials: "same-origin" });
+    const response = await fetch("/api/admin/episodes", { credentials: "same-origin", cache: "no-store" });
     if (!response.ok) throw new Error("تعذر تحميل الحلقات. تحقق من تسجيل الدخول وإعداد قاعدة البيانات.");
     const data = await response.json();
     episodeList.replaceChildren();
@@ -25,7 +25,8 @@ async function loadEpisodes() {
       title.textContent = `${item.anime_title} — الموسم ${item.season_number} — الحلقة ${item.episode_number}: ${item.title}`;
       const state = document.createElement("div");
       state.className = "state";
-      state.textContent = `الحالة: ${item.upload_status} · المعالجة: ${item.processing_percent || 0}%`;
+      const labels = { pending_upload: "بانتظار الرفع", processing: "قيد المعالجة", ready: "جاهزة للمشاهدة", error: "تعذر المعالجة" };
+      state.textContent = `الحالة: ${labels[item.upload_status] || item.upload_status} · المعالجة: ${Math.round(item.processing_percent || 0)}%`;
       row.append(title, state);
       episodeList.append(row);
     }
@@ -34,7 +35,7 @@ async function loadEpisodes() {
   }
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const file = document.querySelector("#video").files?.[0];
   if (!file) return setMessage("اختر ملف فيديو أولاً.");
@@ -58,13 +59,11 @@ form.addEventListener("submit", (event) => {
     endpoint,
     chunkSize: 50 * 1024 * 1024,
     retryDelays: [0, 3000, 5000, 10000, 20000],
-    metadata: {
-      filename: file.name,
-      filetype: file.type || "application/octet-stream"
-    },
+    metadata: { filename: file.name, filetype: file.type || "application/octet-stream" },
     onError(error) {
-      setMessage(`تعذر إكمال الرفع: ${error.message}`);
+      setMessage(`تعذر إكمال الرفع: ${error.message}. يمكنك اختيار الملف نفسه والمحاولة مجدداً لاستكمال الرفع إذا كان سجل الاستكمال ما زال محفوظاً.`);
       button.disabled = false;
+      loadEpisodes();
     },
     onProgress(bytesUploaded, bytesTotal) {
       const percent = Math.floor((bytesUploaded / bytesTotal) * 100);
@@ -80,13 +79,15 @@ form.addEventListener("submit", (event) => {
     }
   });
 
-  upload.findPreviousUploads().then((previous) => {
+  try {
+    const previous = await upload.findPreviousUploads();
     if (previous.length) upload.resumeFromPreviousUpload(previous[0]);
     upload.start();
-  }).catch((error) => {
+  } catch (error) {
     setMessage(`تعذر بدء الرفع: ${error.message}`);
     button.disabled = false;
-  });
+  }
 });
 
 loadEpisodes();
+window.setInterval(loadEpisodes, 15000);
