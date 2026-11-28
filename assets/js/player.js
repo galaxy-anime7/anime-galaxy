@@ -7,7 +7,9 @@ const slugByTitle = {
 };
 
 const detail = document.querySelector("#detail");
-if (detail) {
+const grid = document.querySelector("#grid");
+
+if (detail && grid) {
   const style = document.createElement("style");
   style.textContent = `
     .episode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -24,9 +26,15 @@ if (detail) {
   const closeButton = document.querySelector("#close");
   detail.insertBefore(area, closeButton || null);
 
-  document.querySelectorAll(".card").forEach((card) => {
+  function bindCard(card) {
+    if (card.dataset.playerBound === "true") return;
+    card.dataset.playerBound = "true";
     card.addEventListener("click", async () => {
-      const slug = slugByTitle[card.dataset.title];
+      const slug = card.dataset.slug || slugByTitle[card.dataset.title];
+      document.querySelector("#detail-title").textContent = card.dataset.title;
+      detail.classList.add("open");
+      detail.scrollIntoView({ behavior: "smooth" });
+
       const list = area.querySelector(".episode-list");
       const message = area.querySelector(".episode-message");
       const player = area.querySelector("#episodePlayer");
@@ -73,5 +81,43 @@ if (detail) {
         message.textContent = error.message || "حدث خطأ أثناء تحميل الحلقات.";
       }
     });
-  });
+  }
+
+  document.querySelectorAll(".card").forEach(bindCard);
+
+  async function loadPublishedAnime() {
+    try {
+      const response = await fetch("/api/anime");
+      if (!response.ok) return;
+      const data = await response.json();
+      for (const anime of data.anime || []) {
+        if (grid.querySelector(`[data-slug="${CSS.escape(anime.slug)}"]`)) continue;
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.title = anime.title;
+        card.dataset.slug = anime.slug;
+        card.dataset.tags = "";
+        const poster = document.createElement("div");
+        poster.className = "poster";
+        const count = document.createElement("span");
+        count.textContent = `${anime.episode_count} حلقة`;
+        poster.append(count);
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const title = document.createElement("h3");
+        title.textContent = anime.title;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = "حلقات منشورة";
+        body.append(title, meta);
+        card.append(poster, body);
+        grid.append(card);
+        bindCard(card);
+      }
+    } catch {
+      // Keep the original catalog usable if the API is temporarily unavailable.
+    }
+  }
+
+  loadPublishedAnime();
 }
