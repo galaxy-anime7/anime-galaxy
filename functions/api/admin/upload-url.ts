@@ -7,6 +7,7 @@ interface Metadata {
   episodeNumber: number;
   episodeTitle: string;
   filename: string;
+  filetype: string;
 }
 
 function decodeMetadata(value: string | null): Metadata | null {
@@ -20,7 +21,8 @@ function decodeMetadata(value: string | null): Metadata | null {
       !Number.isInteger(parsed.seasonNumber) || Number(parsed.seasonNumber) < 1 ||
       !Number.isInteger(parsed.episodeNumber) || Number(parsed.episodeNumber) < 1 ||
       typeof parsed.episodeTitle !== "string" || !parsed.episodeTitle.trim() ||
-      typeof parsed.filename !== "string" || !parsed.filename.trim()
+      typeof parsed.filename !== "string" || !parsed.filename.trim() ||
+      typeof parsed.filetype !== "string" || !parsed.filetype.startsWith("video/")
     ) return null;
     return parsed as Metadata;
   } catch {
