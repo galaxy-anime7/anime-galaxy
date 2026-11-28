@@ -46,7 +46,8 @@ form.addEventListener("submit", async (event) => {
     seasonNumber: Number(document.querySelector("#season").value),
     episodeNumber: Number(document.querySelector("#episode").value),
     episodeTitle: document.querySelector("#episodeTitle").value.trim(),
-    filename: file.name
+    filename: file.name,
+    filetype: file.type || ""
   };
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(metadata))));
   const endpoint = `/api/admin/upload-url?m=${encodeURIComponent(encoded)}`;
