@@ -13,7 +13,7 @@ interface Metadata {
 function decodeMetadata(value: string | null): Metadata | null {
   if (!value || value.length > 5000) return null;
   try {
-    const parsed = JSON.parse(atob(value)) as Partial<Metadata>;
+    const parsed = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(value), (char) => char.charCodeAt(0)))) as Partial<Metadata>;
     if (
       typeof parsed.animeSlug !== "string" ||
       !/^[a-z0-9-]{2,80}$/.test(parsed.animeSlug) ||
@@ -51,8 +51,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const safeName = metadata.filename.replace(/[\r\n]/g, "").slice(0, 180);
+  const uploadExpiry = new Date(Date.now() + 60 * 60 * 1000).toISOString();
   const streamMetadata = [
     `maxDurationSeconds ${base64("14400")}`,
+    `expiry ${base64(uploadExpiry)}`,
     `name ${base64(safeName)}`,
     `filetype ${base64(metadata.filetype.slice(0, 100))}`
   ].join(",");
