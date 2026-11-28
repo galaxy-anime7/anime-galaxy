@@ -24,5 +24,50 @@
 <p class="note">هذا نموذج واجهة تجريبي فقط، ولا يتضمن حسابات حقيقية أو قاعدة بيانات أو بث فيديو. استخدم المحتوى المرخّص أو الروابط الرسمية، وتأكد من حقوق التوزيع قبل نشر الحلقات.</p>
 </main><footer>✦ مجرة الأنمي — Anime Galaxy ✦<br>عالمٌ من الحكايات، ومجتمعٌ يجمع محبي الأنمي.</footer>
 <script>
-const cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);cards.forEach(c=>c.onclick=()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail').classList.add('open');document.getElementById('detail').scrollIntoView({behavior:'smooth'})});document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('open');
+let cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);cards.forEach(c=>c.onclick=()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail').classList.add('open');document.getElementById('detail').scrollIntoView({behavior:'smooth'})});
+document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('open');
+async function loadAnimeFromDatabase(){
+  try{
+    const response=await fetch('/api/catalog?type=anime&limit=50');
+    if(!response.ok)return;
+    const data=await response.json();
+    if(!Array.isArray(data.items)||data.items.length===0)return;
+    const grid=document.getElementById('grid');
+    grid.replaceChildren();
+    data.items.forEach(item=>{
+      const card=document.createElement('article');
+      card.className='card';
+      card.dataset.title=item.title_ar||item.title_original||'';
+      card.dataset.tags='all';
+      const poster=document.createElement('div');
+      poster.className='poster';
+      if(item.cover_url){
+        const img=document.createElement('img');
+        img.src=item.cover_url;img.alt=item.title_ar||'غلاف الأنمي';
+        img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';
+        poster.replaceChildren(img);
+      }
+      const badge=document.createElement('span');
+      badge.textContent=item.release_year||'أنمي';
+      poster.append(badge);
+      const body=document.createElement('div');body.className='card-body';
+      const title=document.createElement('h3');title.textContent=item.title_ar||item.title_original||'بدون عنوان';
+      const meta=document.createElement('div');meta.className='meta';
+      let genres=item.genres||'';
+      try{if(typeof genres==='string'&&genres.startsWith('['))genres=JSON.parse(genres).join(' · ')}catch{}
+      meta.textContent=genres||'أنمي';
+      body.append(title,meta);card.append(poster,body);
+      card.addEventListener('click',()=>{
+        document.getElementById('detail-title').textContent=title.textContent;
+        document.getElementById('detail').classList.add('open');
+        document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+      });
+      grid.append(card);
+    });
+    cards=[...grid.querySelectorAll('.card')];
+    chips.forEach(b=>b.dataset.filter==='all'?b.classList.add('active'):b.classList.remove('active'));
+    filter='all';update();
+  }catch(error){console.warn('تعذر تحميل مكتبة الأنمي:',error)}
+}
+loadAnimeFromDatabase();
 </script></body></html>
