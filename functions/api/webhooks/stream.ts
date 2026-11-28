@@ -71,7 +71,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     `UPDATE episodes
         SET upload_status = ?, stream_state = ?, processing_percent = ?,
             error_code = ?, error_message = ?, updated_at = CURRENT_TIMESTAMP
-      WHERE stream_uid = ?`
+      WHERE stream_uid = ?
+        AND (upload_status != 'ready' OR ? = 'ready')`
   ).bind(
     uploadStatus,
     state,
