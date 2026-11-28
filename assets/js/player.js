@@ -1,6 +1,5 @@
 const slugByTitle = {
   "دراغون بول": "dragon-ball",
-  "فريレン": "frieren",
   "هجوم العمالقة": "attack-on-titan",
   "ون بيس": "one-piece",
   "سولو ليفلينغ": "solo-leveling"
