@@ -52,7 +52,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const streamMetadata = [
     `maxDurationSeconds ${base64("14400")}`,
     `name ${base64(safeName)}`,
-    `filetype ${base64("video/mp4")}`
+    `filetype ${base64(metadata.filetype.slice(0, 100))}`
   ].join(",");
 
   const endpoint = `https://api.cloudflare.com/client/v4/accounts/${env.CLOUDFLARE_ACCOUNT_ID}/stream?direct_user=true`;
