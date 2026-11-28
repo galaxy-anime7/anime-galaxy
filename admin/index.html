@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إدارة مجرة الأنمي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    :root{color-scheme:dark;--bg:#090a13;--panel:#121426;--line:#34334e;--purple:#8b5cf6;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#2a164a 0%,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif}
+    .wrap{width:min(960px,100% - 28px);margin:28px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+    h1{font-size:25px;margin:0;color:#c5b4ff}.sub{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+    label{font-size:13px;color:#d7d2ed}input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#0d0f1c;color:white;padding:10px 12px;font:inherit}
+    input[type=file]{padding:8px}button{border:0;border-radius:11px;padding:12px 20px;background:linear-gradient(90deg,#7c3aed,#a78bfa);color:white;font:700 14px Cairo;cursor:pointer}
+    button:disabled{opacity:.55;cursor:not-allowed}.progress{height:12px;border-radius:20px;background:#29283d;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#f4c76b);transition:width .2s}
+    #message{white-space:pre-wrap;color:var(--muted);font-size:13px;margin-top:12px}.episode{padding:12px 0;border-bottom:1px solid #29283d}.episode:last-child{border:0}.state{color:var(--gold);font-size:12px}
+    @media(max-width:600px){.wrap{margin:16px auto}form{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:15px}h1{font-size:21px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><div><h1>✦ إدارة مجرة الأنمي</h1><div class="sub">إضافة الحلقات ومتابعة حالة الرفع والمعالجة</div></div><a href="/" style="color:#f4c76b">العودة للموقع</a></div>
+    <section class="panel">
+      <h2>إضافة حلقة جديدة</h2>
+      <form id="uploadForm">
+        <div class="field"><label for="animeTitle">اسم الأنمي</label><input id="animeTitle" required maxlength="120" placeholder="مثال: اسم الأنمي"></div>
+        <div class="field"><label for="animeSlug">معرّف الأنمي بالإنجليزية</label><input id="animeSlug" required pattern="[a-z0-9-]{2,80}" maxlength="80" placeholder="anime-name"></div>
+        <div class="field"><label for="season">رقم الموسم</label><input id="season" type="number" min="1" step="1" value="1" required></div>
+        <div class="field"><label for="episode">رقم الحلقة</label><input id="episode" type="number" min="1" step="1" required></div>
+        <div class="field full"><label for="episodeTitle">عنوان الحلقة</label><input id="episodeTitle" required maxlength="180" placeholder="عنوان الحلقة"></div>
+        <div class="field full"><label for="video">ملف الفيديو من الهاتف</label><input id="video" type="file" accept="video/*" required></div>
+        <div class="field full"><button id="uploadButton" type="submit">بدء رفع الحلقة</button><div class="progress" aria-label="تقدم الرفع"><div class="bar" id="progressBar"></div></div><div id="message" role="status" aria-live="polite"></div></div>
+      </form>
+    </section>
+    <section class="panel"><h2>الحلقات المضافة</h2><div id="episodeList" class="sub">جارٍ تحميل القائمة...</div></section>
+    <p class="sub">تسجيل الدخول محمي بواسطة Cloudflare Access. لا تضع مفاتيح API أو أسرار Cloudflare في هذه الصفحة.</p>
+  </main>
+  <script type="module" src="/assets/js/admin-upload.js"></script>
+</body>
+</html>
