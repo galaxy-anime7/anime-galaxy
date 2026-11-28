@@ -7,7 +7,7 @@
   <title>إدارة مجرة الأنمي</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
-    :root{color-scheme:dark;--bg:#090a13;--panel:#121426;--line:#34334e;--purple:#8b5cf6;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf}
+    :root{color-scheme:dark;--bg:#090a13;--panel:#121426;--line:#34334e;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#2a164a 0%,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif}
     .wrap{width:min(960px,100% - 28px);margin:28px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
     h1{font-size:25px;margin:0;color:#c5b4ff}.sub{color:var(--muted);font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}
@@ -25,10 +25,10 @@
     <section class="panel">
       <h2>إضافة حلقة جديدة</h2>
       <form id="uploadForm">
-        <div class="field"><label for="animeTitle">اسم الأنمي</label><input id="animeTitle" required maxlength="120" placeholder="مثال: اسم الأنمي"></div>
+        <div class="field"><label for="animeTitle">اسم الأنمي</label><input id="animeTitle" required maxlength="120" placeholder="اسم الأنمي"></div>
         <div class="field"><label for="animeSlug">معرّف الأنمي بالإنجليزية</label><input id="animeSlug" required pattern="[a-z0-9-]{2,80}" maxlength="80" placeholder="anime-name"></div>
-        <div class="field"><label for="season">رقم الموسم</label><input id="season" type="number" min="1" step="1" value="1" required></div>
-        <div class="field"><label for="episode">رقم الحلقة</label><input id="episode" type="number" min="1" step="1" required></div>
+        <div class="field"><label for="season">رقم الموسم</label><input id="season" type="number" min="1" max="100" step="1" value="1" required></div>
+        <div class="field"><label for="episode">رقم الحلقة</label><input id="episode" type="number" min="1" max="9999" step="1" required></div>
         <div class="field full"><label for="episodeTitle">عنوان الحلقة</label><input id="episodeTitle" required maxlength="180" placeholder="عنوان الحلقة"></div>
         <div class="field full"><label for="video">ملف الفيديو من الهاتف</label><input id="video" type="file" accept="video/*" required></div>
         <div class="field full"><button id="uploadButton" type="submit">بدء رفع الحلقة</button><div class="progress" aria-label="تقدم الرفع"><div class="bar" id="progressBar"></div></div><div id="message" role="status" aria-live="polite"></div></div>
