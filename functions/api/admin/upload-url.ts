@@ -51,7 +51,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const safeName = metadata.filename.replace(/[\r\n]/g, "").slice(0, 180);
-  const uploadExpiry = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  const uploadExpiry = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
   const streamMetadata = [
     `maxDurationSeconds ${base64("14400")}`,
     `expiry ${base64(uploadExpiry)}`,
