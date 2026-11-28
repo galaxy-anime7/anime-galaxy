@@ -11,15 +11,16 @@
 
 ## إعداد Binding
 
-في إعدادات مشروع Cloudflare Pages، أضف D1 database binding باسم:
+في إعدادات مشروع Cloudflare Pages:
 
-`DB`
+1. افتح Workers & Pages ثم اختر مشروع Pages الذي يخدم الموقع.
+2. افتح Settings > Bindings > Add > D1 database bindings.
+3. اجعل Variable name هو `DB`.
+4. اختر قاعدة البيانات `anime-galaxy-db`.
+5. ابدأ بإعداد Preview فقط للحفاظ على بيئة Production المنشورة دون تغيير. لا تضف Binding إلى Production إلا بعد الموافقة على نشر لاحق.
+6. احفظ الإعدادات، ولا تنفذ Deploy الآن.
 
-واختر قاعدة البيانات الموجودة:
-
-`anime-galaxy-db`
-
-لا تضع معرّف قاعدة البيانات أو أي بيانات اعتماد داخل ملفات JavaScript. إعداد الـ Binding يتم من لوحة Cloudflare.
+مهم: توضح وثائق Cloudflare أن الـ Binding لا يصبح متاحاً داخل وظائف Pages المنشورة إلا بعد إعادة نشر المشروع. لذلك حفظ إعداد Preview وحده لا ينشر الكود ولا يختبر الـ API فوراً. لا تضع معرّف قاعدة البيانات أو أي بيانات اعتماد داخل ملفات JavaScript؛ إعداد الـ Binding يتم من لوحة Cloudflare.
 
 ## نقاط API
 
