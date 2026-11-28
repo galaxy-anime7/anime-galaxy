@@ -1,6 +1,7 @@
 name: Validate development branch
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/cloudflare-stream-admin
