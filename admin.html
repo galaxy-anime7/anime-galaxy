@@ -1,59 +1,126 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إدارة مجرة الأنمي</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a13">
+<title>لوحة الإدارة | مجرة الأنمي</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090a13;color:#f5f3ff;font-family:system-ui,Tahoma,Arial,sans-serif}main{max-width:920px;margin:30px auto;padding:0 16px}h1{color:#b39aff}.panel{background:#151629;border:1px solid #34324d;border-radius:16px;padding:18px;margin:16px 0}label{display:block;margin:12px 0 6px;color:#c9c5dc}input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #45415d;background:#0d0e1b;color:white;font:inherit}textarea{min-height:90px}button{border:0;border-radius:9px;padding:10px 16px;margin:8px 4px 0 0;background:#8755e8;color:white;font:inherit;cursor:pointer}.secondary{background:#343149}.danger{background:#a83252}.muted{color:#aaa7bf;font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #34324d}.item:last-child{border:0}.status{min-height:24px;color:#f4c76b}@media(max-width:600px){.row{grid-template-columns:1fr}.item{align-items:flex-start;flex-direction:column}}
-</style></head>
-<body><main>
-<h1>✦ إدارة مجرة الأنمي</h1>
-<p class="muted">لوحة خاصة لإدارة سجلات الأنمي والأفلام في قاعدة D1. لا تشارك مفتاح الإدارة مع أي شخص.</p>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:dark;--bg:#090a13;--panel:#141629;--panel2:#1b1d34;--line:#30314c;--purple:#8b5cf6;--violet:#b39aff;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf;--red:#e45c78;--green:#55c99a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#2b1948 0,transparent 35%),radial-gradient(ellipse at 5% 25%,#172044 0,transparent 30%),var(--bg);color:var(--text);font-family:'Cairo',system-ui,Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #292a42;background:#090a13df;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}.brand{font-size:22px;font-weight:900;color:var(--violet)}.brand span{color:var(--gold)}.top-actions{display:flex;align-items:center;gap:12px}.top-note{font-size:12px;color:var(--muted)}
+.layout{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px}.sidebar{background:#111326d9;border:1px solid var(--line);border-radius:20px;padding:16px;height:max-content;position:sticky;top:96px}.side-title{color:var(--muted);font-size:12px;padding:7px 10px 12px}.nav-btn{width:100%;border:0;background:transparent;color:#d8d6e9;text-align:right;padding:12px 13px;border-radius:12px;margin:3px 0}.nav-btn:hover,.nav-btn.active{background:#332654;color:#fff}.nav-btn.active{box-shadow:inset -3px 0 var(--gold)}.side-foot{border-top:1px solid var(--line);margin-top:18px;padding:14px 8px 2px;color:var(--muted);font-size:11px;line-height:1.8}
+main{min-width:0}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin:2px 0 20px}.page-head h1{font-size:27px;margin:0;color:#fff}.page-head p{margin:5px 0 0;color:var(--muted);font-size:13px}.view{display:none}.view.active{display:block}.grid-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat,.panel{background:linear-gradient(145deg,#17192e,#111323);border:1px solid var(--line);border-radius:18px}.stat{padding:18px}.stat-label{color:var(--muted);font-size:12px}.stat-value{font-size:29px;font-weight:800;color:var(--violet);margin-top:3px}.stat-sub{font-size:11px;color:var(--muted)}.panel{padding:20px;margin:0 0 17px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.hint{color:var(--muted);font-size:12px;line-height:1.8;margin:5px 0 14px}
+label{display:block;font-size:12px;color:#d1cde4;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #41415f;border-radius:11px;background:#0c0e1c;color:#fff;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 3px #8b5cf626}textarea{min-height:95px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.full{grid-column:1/-1}.btn{border:0;border-radius:11px;background:linear-gradient(100deg,#713bd0,#9b73ef);color:#fff;padding:10px 17px;font-weight:700}.btn:hover{filter:brightness(1.12)}.btn.secondary{background:#2b2c45;border:1px solid #464562}.btn.danger{background:#702b42}.btn.gold{background:#725522}.btn.small{padding:7px 11px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.toolbar select{max-width:190px}.status{font-size:12px;min-height:22px;margin-top:8px;color:var(--gold)}.status.ok{color:var(--green)}.status.error{color:#ff8ba1}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:right;padding:12px 10px;border-bottom:1px solid #2d2e47;font-size:12px}th{color:var(--muted);font-weight:600}td{color:#e9e6f6}tr:last-child td{border-bottom:0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.keybox{display:flex;gap:8px;align-items:end}.keybox>div{flex:1}.badge{display:inline-block;border:1px solid #4b4268;background:#28213b;color:#d9caff;border-radius:30px;padding:4px 9px;font-size:11px}.hidden{display:none!important}.welcome{padding:23px;border-radius:18px;background:linear-gradient(110deg,#17122a,#272044 60%,#3a285c);border:1px solid #51416d;margin-bottom:18px}.welcome h2{margin:0 0 5px;font-size:20px}.welcome p{color:#c5bfd9;font-size:13px;margin:0;line-height:1.9}.actions{display:flex;gap:7px;flex-wrap:wrap}.footer-note{text-align:center;color:#77778f;font-size:11px;padding:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:15px}.sidebar{position:static;display:flex;overflow:auto;gap:5px;padding:8px}.side-title,.side-foot{display:none}.nav-btn{white-space:nowrap;width:auto;min-width:max-content;margin:0}.grid-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.topbar{padding:0 14px;height:66px}.brand{font-size:18px}.top-note{display:none}.layout{padding:12px}.page-head h1{font-size:22px}.grid-stats{grid-template-columns:1fr}.stat{padding:13px}.stat-value{font-size:24px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.keybox{display:block}.keybox .btn{margin-top:8px;width:100%}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">✦ مجرة <span>الأنمي</span></div><div class="top-actions"><span class="top-note">مركز التحكم وإدارة المحتوى</span><span class="badge">ADMIN PANEL</span></div></header>
+<div class="layout">
+<aside class="sidebar">
+<div class="side-title">القائمة الرئيسية</div>
+<button class="nav-btn active" data-view="overview">◈　نظرة عامة</button>
+<button class="nav-btn" data-view="catalog">▦　الأنميات والأفلام</button>
+<button class="nav-btn" data-view="episodes">▶　إدارة الحلقات</button>
+<div class="side-foot">Anime Galaxy<br>لوحة خاصة بالمدير — حافظ على سرية مفتاح الإدارة.</div>
+</aside>
+<main>
 <section class="panel">
-<label for="key">مفتاح الإدارة (ADMIN_API_KEY)</label><input id="key" type="password" autocomplete="off" placeholder="أدخل المفتاح الذي ضبطته في Cloudflare">
-<label for="type">القسم</label><select id="type"><option value="anime">الأنميات</option><option value="movies">الأفلام</option></select>
-<button id="load" class="secondary">تحميل القائمة</button><div id="status" class="status" role="status"></div>
+<div class="panel-head"><div><h2>تأمين لوحة الإدارة</h2><div class="hint" style="margin-bottom:0">أدخل قيمة ADMIN_API_KEY التي أضفتها في إعدادات Cloudflare. لا تُحفظ على الجهاز.</div></div><span class="badge" id="connection-badge">غير متصل</span></div>
+<div class="keybox"><div><label for="key">مفتاح الإدارة</label><input id="key" type="password" autocomplete="off" placeholder="أدخل مفتاح الإدارة"></div><button class="btn" id="connect">التحقق والاتصال</button></div><div id="connection-status" class="status" role="status"></div>
 </section>
-<section class="panel">
-<h2 id="form-title">إضافة عمل جديد</h2><input id="id" type="hidden">
-<div class="row">
+<section class="view active" id="view-overview">
+<div class="page-head"><div><h1>نظرة عامة</h1><p>ملخص سريع لمحتوى مجرة الأنمي.</p></div><button class="btn secondary" id="refresh-stats">↻ تحديث</button></div>
+<div class="welcome"><h2>مرحباً بك في مركز إدارة المجرة ✦</h2><p>من هنا يمكنك تنظيم مكتبة الأنمي والأفلام، وإضافة الحلقات وتحديث روابطها. التغييرات تُحفظ مباشرة في قاعدة D1 بعد نجاح الطلب.</p></div>
+<div class="grid-stats"><div class="stat"><div class="stat-label">إجمالي الأنميات</div><div class="stat-value" id="anime-count">—</div><div class="stat-sub">من قاعدة البيانات</div></div><div class="stat"><div class="stat-label">إجمالي الأفلام</div><div class="stat-value" id="movie-count">—</div><div class="stat-sub">من قاعدة البيانات</div></div><div class="stat"><div class="stat-label">الحلقات المعروضة</div><div class="stat-value" id="episode-count">—</div><div class="stat-sub">للأنمي المحدد في قسم الحلقات</div></div></div>
+<div class="panel"><h2>اختصارات سريعة</h2><div class="actions" style="margin-top:13px"><button class="btn" data-go="catalog">إضافة أنمي أو فيلم</button><button class="btn secondary" data-go="episodes">إضافة حلقة جديدة</button></div></div>
+</section>
+<section class="view" id="view-catalog">
+<div class="page-head"><div><h1>إدارة الأنميات والأفلام</h1><p>إضافة المحتوى وتعديله وحذفه من مكتبة الموقع.</p></div></div>
+<div class="panel">
+<div class="panel-head"><h2>قائمة المحتوى</h2><div class="toolbar"><select id="catalog-type"><option value="anime">الأنميات</option><option value="movies">الأفلام</option></select><button class="btn secondary" id="load-catalog">تحميل القائمة</button></div></div>
+<div id="catalog-list" class="empty">اضغط «تحميل القائمة» لعرض المحتوى.</div><div id="catalog-status" class="status"></div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2 id="catalog-form-title">إضافة عمل جديد</h2><span class="badge">بيانات المحتوى</span></div>
+<input id="catalog-id" type="hidden">
+<div class="form-grid">
 <div><label for="title_ar">العنوان بالعربية *</label><input id="title_ar" required></div>
 <div><label for="title_original">العنوان الأصلي</label><input id="title_original"></div>
 <div><label for="release_year">سنة الإصدار</label><input id="release_year" type="number" min="1900" max="2100"></div>
 <div><label for="rating">التقييم من 10</label><input id="rating" type="number" min="0" max="10" step="0.1" value="0"></div>
 <div><label for="genres">التصنيفات (افصل بينها بفاصلة)</label><input id="genres" placeholder="أكشن، مغامرة، فانتازيا"></div>
 <div id="status-field"><label for="anime_status">حالة الأنمي</label><select id="anime_status"><option value="unknown">غير محدد</option><option value="ongoing">مستمر</option><option value="completed">مكتمل</option><option value="upcoming">قادم</option></select></div>
-<div id="runtime-field" hidden><label for="runtime_minutes">المدة بالدقائق</label><input id="runtime_minutes" type="number" min="1" max="1000"></div>
-<div><label for="cover_url">رابط صورة الغلاف</label><input id="cover_url" type="url" placeholder="https://..."></div>
+<div id="runtime-field" class="hidden"><label for="runtime_minutes">المدة بالدقائق</label><input id="runtime_minutes" type="number" min="1" max="1000"></div>
+<div class="full"><label for="cover_url">رابط صورة الغلاف</label><input id="cover_url" type="url" placeholder="https://..."></div>
+<div class="full"><label for="synopsis">القصة / الوصف</label><textarea id="synopsis"></textarea></div>
 </div>
-<label for="synopsis">القصة / الوصف</label><textarea id="synopsis"></textarea>
-<button id="save">حفظ العمل</button><button id="reset" class="secondary">مسح الحقول</button>
+<div class="actions" style="margin-top:12px"><button class="btn" id="save-catalog">حفظ العمل</button><button class="btn secondary" id="reset-catalog">مسح الحقول</button></div><div id="form-status" class="status"></div>
+</div>
 </section>
-<section class="panel">
-<h2>إدارة الحلقات</h2>
-<p class="muted">أضف حلقات الأنمي باستخدام روابط فيديو تستضيفها خدمة مسموح بها.</p>
-<label for="ep-anime">الأنمي</label><select id="ep-anime"></select>
-<div class="row"><div><label for="ep-season">الموسم</label><input id="ep-season" type="number" min="1" value="1"></div><div><label for="ep-number">رقم الحلقة</label><input id="ep-number" type="number" min="1"></div></div>
-<label for="ep-title">عنوان الحلقة</label><input id="ep-title">
-<label for="ep-url">رابط الفيديو</label><input id="ep-url" type="url" placeholder="https://...">
-<label for="ep-synopsis">وصف الحلقة</label><textarea id="ep-synopsis"></textarea>
-<button id="ep-save">إضافة الحلقة</button><button id="ep-clear" class="secondary">مسح الحقول</button>
-<div id="ep-status" class="status"></div><div id="ep-list" class="muted"></div>
-</section>\n<section class="panel"><h2>المحتوى المسجل</h2><div id="list" class="muted">اضغط «تحميل القائمة» لعرض السجلات.</div></section>
+<section class="view" id="view-episodes">
+<div class="page-head"><div><h1>إدارة الحلقات</h1><p>إضافة الحلقات وتعديل بياناتها وروابط تشغيلها.</p></div></div>
+<div class="panel">
+<div class="panel-head"><h2 id="episode-form-title">إضافة حلقة</h2><span class="badge">D1 Episodes</span></div>
+<input id="episode-id" type="hidden">
+<div class="form-grid">
+<div class="full"><label for="episode-anime">الأنمي المرتبط *</label><select id="episode-anime"><option value="">حمّل قائمة الأنميات أولاً</option></select></div>
+<div><label for="episode-season">الموسم</label><input id="episode-season" type="number" min="1" value="1"></div>
+<div><label for="episode-number">رقم الحلقة *</label><input id="episode-number" type="number" min="1"></div>
+<div class="full"><label for="episode-title">عنوان الحلقة *</label><input id="episode-title" placeholder="مثال: بداية الرحلة"></div>
+<div class="full"><label for="episode-url">رابط الفيديو *</label><input id="episode-url" type="url" placeholder="https://..."></div>
+<div class="full"><label for="episode-synopsis">وصف الحلقة</label><textarea id="episode-synopsis"></textarea></div>
+</div>
+<div class="actions" style="margin-top:12px"><button class="btn" id="save-episode">حفظ الحلقة</button><button class="btn secondary" id="reset-episode">مسح الحقول</button></div><div id="episode-status" class="status"></div>
+</div>
+<div class="panel">
+<div class="panel-head"><h2>الحلقات المسجلة</h2><div class="toolbar"><button class="btn secondary" id="load-episodes">تحميل الحلقات</button></div></div>
+<div id="episode-list" class="empty">اختر أنمي ثم اضغط «تحميل الحلقات».</div>
+</div>
+</section>
+<div class="footer-note">✦ مجرة الأنمي — إدارة المحتوى بأمان ✦</div>
 </main>
+</div>
 <script>
-const $=id=>document.getElementById(id), fields=["title_ar","title_original","release_year","rating","genres","anime_status","runtime_minutes","cover_url","synopsis"];
-function message(s){$("status").textContent=s}
-function type(){return $("type").value}
-function headers(){return {"Content-Type":"application/json","X-Admin-Key":$("key").value.trim()}}
-function url(){return "/api/catalog?type="+type()}
-function toggleType(){$("status-field").hidden=type()!=="anime";$("runtime-field").hidden=type()!=="movies";$("form-title").textContent=$("id").value?"تعديل العمل":"إضافة عمل جديد"}
-function reset(){ $("id").value="";fields.forEach(x=>$(x).value=x==="rating"?"0":"");$("anime_status").value="unknown";toggleType()}
-function payload(){return {title_ar:$("title_ar").value,title_original:$("title_original").value,release_year:$("release_year").value,rating:$("rating").value,genres:$("genres").value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),status:$("anime_status").value,runtime_minutes:$("runtime_minutes").value,cover_url:$("cover_url").value,synopsis:$("synopsis").value}}
-async function api(path="",options={}){const r=await fetch(url()+path,{...options,headers:{...headers(),...(options.headers||{})}});const d=await r.json().catch(()=>({error:"استجابة غير مفهومة"}));if(!r.ok)throw Error(d.error||"فشل الطلب");return d}
-async function load(){try{message("جارٍ تحميل البيانات…");const d=await api("&limit=100");$("list").replaceChildren();if(!d.items.length){$("list").textContent="لا توجد سجلات حتى الآن.";message("تم الاتصال، لكن الجدول فارغ.");return}d.items.forEach(item=>{const row=document.createElement("div");row.className="item";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=item.title_ar;const meta=document.createElement("div");meta.className="muted";meta.textContent=[item.release_year,item.rating?("★ "+item.rating):""].filter(Boolean).join(" · ");info.append(title,meta);const actions=document.createElement("div");const edit=document.createElement("button");edit.className="secondary";edit.textContent="تعديل";edit.onclick=()=>editItem(item);const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=()=>deleteItem(item.id,item.title_ar);actions.append(edit,del);row.append(info,actions);$("list").append(row)});message("تم تحميل "+d.count+" سجل.")}catch(e){message(e.message)}}
-function editItem(x){$("id").value=x.id; $("title_ar").value=x.title_ar||"";$("title_original").value=x.title_original||"";$("release_year").value=x.release_year||"";$("rating").value=x.rating??0;let g=x.genres||[];try{if(typeof g==="string")g=JSON.parse(g)}catch{g=[String(g)]}$("genres").value=Array.isArray(g)?g.join("، "):g;$("anime_status").value=x.status||"unknown";$("runtime_minutes").value=x.runtime_minutes||"";$("cover_url").value=x.cover_url||"";$("synopsis").value=x.synopsis||"";toggleType();$("form-title").scrollIntoView({behavior:"smooth"})}
-async function deleteItem(id,name){if(!confirm("هل تريد حذف «"+name+"» نهائياً؟"))return;try{await api("&id="+id,{method:"DELETE"});message("تم الحذف.");load()}catch(e){message(e.message)}}
-$("save").onclick=async()=>{try{if(!$("title_ar").value.trim())throw Error("أدخل العنوان العربي أولاً.");const id=$("id").value;await api(id?"&id="+id:"",{method:id?"PUT":"POST",body:JSON.stringify(payload())});message(id?"تم تحديث العمل.":"تمت إضافة العمل.");reset();load()}catch(e){message(e.message)}};
-$("load").onclick=load;$("reset").onclick=reset;$("type").onchange=()=>{reset();toggleType();$("list").textContent="اضغط «تحميل القائمة» لعرض السجلات."};toggleType();
-</script></body></html>
+const $=id=>document.getElementById(id);
+let adminKey="",catalogItems=[],animeItems=[];
+const catalogFields=["title_ar","title_original","release_year","rating","genres","anime_status","runtime_minutes","cover_url","synopsis"];
+function setStatus(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className="status "+kind}
+function headers(){return {"Content-Type":"application/json","X-Admin-Key":adminKey}}
+async function api(path,options={}){const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await response.json().catch(()=>({error:"استجابة غير مفهومة من الخادم"}));if(!response.ok)throw new Error(data.error||"فشل الطلب");return data}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="catalog")loadCatalog();if(name==="episodes")loadAnimeOptions()}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+async function connect(){adminKey=$("key").value.trim();if(!adminKey){setStatus("connection-status","أدخل مفتاح الإدارة أولاً.","error");return}try{await api("/api/catalog?type=anime&limit=1");$("connection-badge").textContent="تم الاتصال";$("connection-badge").style.color="var(--green)";setStatus("connection-status","تم قبول المفتاح والاتصال بالخادم.","ok");await refreshStats();await loadAnimeOptions()}catch(e){$("connection-badge").textContent="تعذر الاتصال";setStatus("connection-status",e.message,"error")}}
+$("connect").addEventListener("click",connect);
+async function refreshStats(){try{const [a,m]=await Promise.all([api("/api/catalog?type=anime&limit=100"),api("/api/catalog?type=movies&limit=100")]);$("anime-count").textContent=a.count??a.items.length;$("movie-count").textContent=m.count??m.items.length}catch(e){setStatus("connection-status",e.message,"error")}}
+$("refresh-stats").addEventListener("click",refreshStats);
+function currentType(){return $("catalog-type").value}
+function catalogUrl(){return "/api/catalog?type="+currentType()}
+function toggleCatalogType(){$("status-field").classList.toggle("hidden",currentType()!=="anime");$("runtime-field").classList.toggle("hidden",currentType()!=="movies")}
+function resetCatalog(){$("catalog-id").value="";catalogFields.forEach(id=>$(id).value=id==="rating"?"0":"");$("anime_status").value="unknown";$("catalog-form-title").textContent="إضافة عمل جديد";toggleCatalogType()}
+function catalogPayload(){return {title_ar:$("title_ar").value,title_original:$("title_original").value,release_year:$("release_year").value,rating:$("rating").value,genres:$("genres").value.split(/[،,]/).map(x=>x.trim()).filter(Boolean),status:$("anime_status").value,runtime_minutes:$("runtime_minutes").value,cover_url:$("cover_url").value,synopsis:$("synopsis").value}}
+function safeCell(text){const el=document.createElement("span");el.textContent=text??"";return el}
+function renderCatalog(items){const root=$("catalog-list");root.replaceChildren();if(!items.length){root.className="empty";root.textContent="لا توجد سجلات في هذا القسم حتى الآن.";return}root.className="table-wrap";const table=document.createElement("table");const thead=document.createElement("thead"),hr=document.createElement("tr");["العنوان","السنة","التقييم","الإجراءات"].forEach(t=>{const th=document.createElement("th");th.textContent=t;hr.append(th)});thead.append(hr);const tbody=document.createElement("tbody");items.forEach(item=>{const tr=document.createElement("tr");[item.title_ar,item.release_year||"—",item.rating??"—"].forEach(v=>{const td=document.createElement("td");td.append(safeCell(String(v)));tr.append(td)});const td=document.createElement("td"),actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="btn secondary small";edit.textContent="تعديل";edit.addEventListener("click",()=>editCatalog(item));const del=document.createElement("button");del.className="btn danger small";del.textContent="حذف";del.addEventListener("click",()=>deleteCatalog(item));actions.append(edit,del);td.append(actions);tr.append(td);tbody.append(tr)});table.append(thead,tbody);root.append(table)}
+async function loadCatalog(){try{setStatus("catalog-status","جارٍ تحميل المحتوى…");const d=await api(catalogUrl()+"&limit=100");catalogItems=d.items||[];renderCatalog(catalogItems);setStatus("catalog-status","تم تحميل "+catalogItems.length+" سجل.","ok");if(currentType()==="anime"){animeItems=catalogItems;fillAnimeSelect()}}catch(e){setStatus("catalog-status",e.message,"error")}}
+function editCatalog(x){$("catalog-id").value=x.id;$("title_ar").value=x.title_ar||"";$("title_original").value=x.title_original||"";$("release_year").value=x.release_year||"";$("rating").value=x.rating??0;let g=x.genres||[];try{if(typeof g==="string")g=JSON.parse(g)}catch{g=[String(g)]}$("genres").value=Array.isArray(g)?g.join("، "):String(g);$("anime_status").value=x.status||"unknown";$("runtime_minutes").value=x.runtime_minutes||"";$("cover_url").value=x.cover_url||"";$("synopsis").value=x.synopsis||"";$("catalog-form-title").textContent="تعديل: "+x.title_ar;toggleCatalogType();$("catalog-form-title").scrollIntoView({behavior:"smooth",block:"center"})}
+async function deleteCatalog(x){if(!confirm("هل تريد حذف «"+x.title_ar+"» نهائياً؟"))return;try{await api(catalogUrl()+"&id="+encodeURIComponent(x.id),{method:"DELETE"});setStatus("catalog-status","تم حذف العمل.","ok");await loadCatalog();await refreshStats()}catch(e){setStatus("catalog-status",e.message,"error")}}
+$("save-catalog").addEventListener("click",async()=>{try{if(!$("title_ar").value.trim())throw new Error("العنوان العربي مطلوب.");const id=$("catalog-id").value;await api(catalogUrl()+(id?"&id="+encodeURIComponent(id):""),{method:id?"PUT":"POST",body:JSON.stringify(catalogPayload())});setStatus("form-status",id?"تم تحديث العمل بنجاح.":"تمت إضافة العمل بنجاح.","ok");resetCatalog();await loadCatalog();await refreshStats();if(currentType()==="anime")await loadAnimeOptions()}catch(e){setStatus("form-status",e.message,"error")}});
+$("reset-catalog").addEventListener("click",resetCatalog);$("catalog-type").addEventListener("change",()=>{resetCatalog();toggleCatalogType();loadCatalog()});$("load-catalog").addEventListener("click",loadCatalog);
+function fillAnimeSelect(selected=""){const select=$("episode-anime");select.replaceChildren();if(!animeItems.length){const o=document.createElement("option");o.value="";o.textContent="لا توجد أنميات — أضف أنمياً أولاً";select.append(o);return}animeItems.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.title_ar;select.append(o)});if(selected)select.value=String(selected)}
+async function loadAnimeOptions(){try{const d=await api("/api/catalog?type=anime&limit=100");animeItems=d.items||[];fillAnimeSelect();if(animeItems.length)await loadEpisodes()}catch(e){setStatus("episode-status",e.message,"error")}}
+let episodeItems=[];
+function resetEpisode(){ $("episode-id").value="";$("episode-season").value="1";$("episode-number").value="";$("episode-title").value="";$("episode-url").value="";$("episode-synopsis").value="";$("episode-form-title").textContent="إضافة حلقة";$("save-episode").textContent="حفظ الحلقة"}
+function renderEpisodes(items){const root=$("episode-list");root.replaceChildren();$("episode-count").textContent=items.length;if(!items.length){root.className="empty";root.textContent="لا توجد حلقات مسجلة لهذا الأنمي.";return}root.className="table-wrap";const table=document.createElement("table"),thead=document.createElement("thead"),hr=document.createElement("tr");["الموسم","الحلقة","العنوان","الإجراءات"].forEach(t=>{const th=document.createElement("th");th.textContent=t;hr.append(th)});thead.append(hr);const tbody=document.createElement("tbody");items.forEach(x=>{const tr=document.createElement("tr");[x.season_number,x.episode_number,x.title].forEach(v=>{const td=document.createElement("td");td.append(safeCell(String(v??"")));tr.append(td)});const td=document.createElement("td"),actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.className="btn secondary small";edit.textContent="تعديل";edit.addEventListener("click",()=>editEpisode(x));const del=document.createElement("button");del.className="btn danger small";del.textContent="حذف";del.addEventListener("click",()=>deleteEpisode(x));actions.append(edit,del);td.append(actions);tr.append(td);tbody.append(tr)});table.append(thead,tbody);root.append(table)}
+async function loadEpisodes(){const animeId=$("episode-anime").value;if(!animeId){$("episode-list").textContent="اختر أنمي أولاً.";return}try{const d=await api("/api/episodes?anime_id="+encodeURIComponent(animeId));episodeItems=d.items||[];renderEpisodes(episodeItems)}catch(e){setStatus("episode-status",e.message,"error")}}
+function editEpisode(x){$("episode-id").value=x.id;$("episode-anime").value=String(x.anime_id);$("episode-season").value=x.season_number||1;$("episode-number").value=x.episode_number;$("episode-title").value=x.title||"";$("episode-url").value=x.video_url||"";$("episode-synopsis").value=x.synopsis||"";$("episode-form-title").textContent="تعديل الحلقة";$("save-episode").textContent="حفظ التعديلات";$("episode-form-title").scrollIntoView({behavior:"smooth",block:"center"})}
+async function deleteEpisode(x){if(!confirm("هل تريد حذف الحلقة «"+x.title+"»؟"))return;try{await api("/api/episodes?id="+encodeURIComponent(x.id),{method:"DELETE"});setStatus("episode-status","تم حذف الحلقة.","ok");await loadEpisodes()}catch(e){setStatus("episode-status",e.message,"error")}}
+$("save-episode").addEventListener("click",async()=>{try{const body={anime_id:$("episode-anime").value,season_number:$("episode-season").value,episode_number:$("episode-number").value,title:$("episode-title").value,video_url:$("episode-url").value,synopsis:$("episode-synopsis").value};if(!body.anime_id||!body.episode_number||!body.title.trim()||!body.video_url.trim())throw new Error("أكمل الأنمي ورقم الحلقة والعنوان ورابط الفيديو.");const id=$("episode-id").value;await api("/api/episodes"+(id?"?id="+encodeURIComponent(id):""),{method:id?"PUT":"POST",body:JSON.stringify(body)});setStatus("episode-status",id?"تم تحديث الحلقة.":"تمت إضافة الحلقة.","ok");resetEpisode();await loadEpisodes()}catch(e){setStatus("episode-status",e.message,"error")}});
+$("reset-episode").addEventListener("click",resetEpisode);$("load-episodes").addEventListener("click",loadEpisodes);$("episode-anime").addEventListener("change",()=>{resetEpisode();loadEpisodes()});
+toggleCatalogType();resetEpisode();
+</script>
+</body>
+</html>
