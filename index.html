@@ -6,7 +6,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 :root{--bg:#090a13;--panel:#121426;--panel2:#1b1c31;--purple:#8b5cf6;--violet:#b39aff;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#2a164a 0%,transparent 38%),radial-gradient(ellipse at 10% 20%,#141e46 0%,transparent 32%),var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif}.wrap{max-width:1200px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:5;background:#090a13dc;backdrop-filter:blur(12px);border-bottom:1px solid #292940}.nav{display:flex;align-items:center;gap:20px;padding:15px 0}.logo{font-size:23px;font-weight:900;color:var(--violet);white-space:nowrap}.logo span{color:var(--gold)}nav{display:flex;gap:18px;flex:1}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--gold)}.search{width:220px;background:#1b1c31;border:1px solid #34334e;border-radius:12px;padding:10px 13px;color:white;font-family:inherit}.hero{margin:26px 0 34px;min-height:320px;border:1px solid #383051;border-radius:24px;padding:42px;display:flex;align-items:center;background:linear-gradient(100deg,#080912 12%,#17112b 55%,#39235a 100%);position:relative;overflow:hidden}.hero:after{content:'✦   ✧   ·   ✦';position:absolute;left:4%;top:30%;font-size:75px;color:#d6c5ff18;letter-spacing:14px}.hero-content{max-width:600px;z-index:1}.eyebrow{color:var(--gold);font-size:13px}.hero h1{font-size:42px;margin:8px 0}.hero p{color:#c5c3d7;line-height:1.9}.btn{display:inline-block;border:0;border-radius:12px;padding:11px 22px;background:linear-gradient(90deg,#7c3aed,#a78bfa);color:white;font-family:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin-top:10px}.btn.alt{background:#26243a;border:1px solid #45415d}.section{margin:30px 0}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.section h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{padding:7px 13px;border-radius:30px;background:#22233a;color:#d8d5ef;border:1px solid #363650;cursor:pointer;font-family:inherit}.chip.active,.chip:hover{background:#6d42c7;border-color:#9e7bec}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:15px}.card{background:var(--panel);border:1px solid #27283f;border-radius:17px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-4px);border-color:#8b5cf6}.poster{height:230px;background:linear-gradient(145deg,#242a4e,#482a65,#161725);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.poster:before{content:'✦';font-size:72px;color:#ffffff25}.poster span{position:absolute;bottom:10px;right:10px;background:#0c0d18c9;border-radius:7px;padding:4px 9px;font-size:12px}.card-body{padding:12px}.card h3{font-size:15px;margin:0 0 7px}.meta{font-size:12px;color:var(--muted)}.detail{display:none;background:#141528;border:1px solid #393451;padding:20px;border-radius:18px;margin:20px 0}.detail.open{display:block}.detail h3{margin-top:0}.empty{display:none;text-align:center;color:var(--muted);padding:30px}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:20px;background:var(--panel);border:1px solid #292a42;border-radius:16px}.feature b{color:var(--violet)}.feature p{color:var(--muted);line-height:1.8;font-size:14px}footer{margin-top:45px;padding:28px 0;border-top:1px solid #292940;color:var(--muted);text-align:center;font-size:13px}.note{color:var(--muted);font-size:12px;line-height:1.8;margin-top:16px}@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}nav{gap:10px}.search{width:170px}}@media(max-width:650px){.nav{flex-wrap:wrap}.logo{width:100%}nav{overflow:auto;width:100%}.search{width:100%}.hero{padding:26px;min-height:250px}.hero h1{font-size:30px}.grid{grid-template-columns:repeat(2,1fr)}.poster{height:190px}.feature-grid{grid-template-columns:1fr}}
-</style></head>
+ .detail-synopsis{color:#c5c3d7;line-height:1.9}.detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}.detail-meta span{background:#24243b;border:1px solid #3b3858;border-radius:9px;padding:6px 10px;color:#d8d2ee;font-size:12px}.detail h4{margin:18px 0 10px}.episodes-list{display:grid;gap:9px}.episode-season{margin:8px 0 2px;color:var(--gold);font-size:14px}.episode-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#0d0e1c;border:1px solid #30304a;border-radius:12px}.episode-name{font-size:13px}.episode-number{color:var(--muted);font-size:11px}.watch-link{display:inline-block;padding:7px 12px;border-radius:9px;background:#7043c7;color:#fff;text-decoration:none;font-size:12px;white-space:nowrap}.empty-state{padding:18px;text-align:center;border:1px dashed #44415d;border-radius:12px;color:var(--muted);font-size:13px}</style></head>
 <body>
 <header><div class="wrap nav"><div class="logo">✦ مجرة <span>الأنمي</span></div><nav><a href="#home">الرئيسية</a><a href="#catalog">الأنميات</a><a href="#movies">الأفلام</a><a href="#news">الأخبار</a><a href="#community">المجتمع</a></nav><input class="search" id="search" placeholder="ابحث عن أنمي..." aria-label="البحث"></div></header>
 <main class="wrap" id="home">
@@ -17,57 +17,73 @@
 <div class="card" data-tags="action drama" data-title="هجوم العمالقة"><div class="poster"><span>دراما</span></div><div class="card-body"><h3>هجوم العمالقة</h3><div class="meta">أكشن · دراما</div></div></div>
 <div class="card" data-tags="adventure fantasy" data-title="ون بيس"><div class="poster"><span>مغامرة</span></div><div class="card-body"><h3>ون بيس</h3><div class="meta">مغامرة · فانتازيا</div></div></div>
 <div class="card" data-tags="action fantasy" data-title="سولو ليفلينغ"><div class="poster"><span>أكشن</span></div><div class="card-body"><h3>سولو ليفلينغ</h3><div class="meta">أكشن · فانتازيا</div></div></div>
-</div><div class="empty" id="empty">لم نعثر على عنوان مطابق.</div><div class="detail" id="detail"><h3 id="detail-title"></h3><p>هذه مساحة نموذجية لصفحة الأنمي: نبذة عن العمل، التصنيفات، معلومات الموسم، قائمة الحلقات وروابط المشاهدة الرسمية أو المحتوى الذي تملك حق نشره.</p><button class="btn alt" id="close">إغلاق التفاصيل</button></div></section>
+</div><div class="empty" id="empty">لم نعثر على عنوان مطابق.</div><div class="detail" id="detail" aria-live="polite"><h3 id="detail-title"></h3><p id="detail-synopsis" class="detail-synopsis"></p><div id="detail-meta" class="detail-meta"></div><h4>الحلقات</h4><div id="detail-episodes" class="episodes-list"><div class="empty-state">اختر أنمي لعرض حلقاته.</div></div><button class="btn alt" id="close">إغلاق التفاصيل</button></div></section>
 <section class="section" id="movies"><div class="section-head"><h2>أفلام الأنمي</h2><small>قسم مستقل للأفلام</small></div><div class="feature-grid"><div class="feature"><b>أفلام مميزة</b><p>واجهة لإبراز الأفلام المختارة ووصفها وتفاصيلها.</p></div><div class="feature"><b>أفلام حديثة</b><p>قائمة للأعمال التي أضيفت حديثاً إلى مكتبة الموقع.</p></div><div class="feature"><b>حسب التصنيف</b><p>تصفح الأفلام حسب المغامرة، الدراما، الخيال وغيرها.</p></div></div></section>
 <section class="section" id="news"><div class="section-head"><h2>أخبار المجرة</h2><small>آخر أخبار الأنمي والمانجا</small></div><div class="feature-grid"><div class="feature"><b>أخبار الأنمي</b><p>مواعيد العرض، المواسم الجديدة، والتحديثات.</p></div><div class="feature"><b>أخبار المانجا</b><p>إصدارات جديدة ومعلومات حول أعمال المانجا.</p></div><div class="feature"><b>مراجعات</b><p>مقالات وتقييمات يكتبها فريق الموقع وأعضاء المجتمع.</p></div></div></section>
 <section class="section" id="community"><div class="section-head"><h2>مجتمع مجرة الأنمي</h2></div><div class="feature-grid"><div class="feature"><b>نقاشات</b><p>مساحة لتبادل الآراء حول الأعمال والشخصيات.</p></div><div class="feature"><b>قوائم الأعضاء</b><p>شارك قائمة أنمياتك المفضلة واكتشف قوائم الآخرين.</p></div><div class="feature"><b>المنتدى الأصلي</b><p>يمكن ربط هذا القسم بمنتداك الحالي عبر رابط المنتدى.</p></div></div></section>
 <p class="note">هذا نموذج واجهة تجريبي فقط، ولا يتضمن حسابات حقيقية أو قاعدة بيانات أو بث فيديو. استخدم المحتوى المرخّص أو الروابط الرسمية، وتأكد من حقوق التوزيع قبل نشر الحلقات.</p>
 </main><footer>✦ مجرة الأنمي — Anime Galaxy ✦<br>عالمٌ من الحكايات، ومجتمعٌ يجمع محبي الأنمي.</footer>
 <script>
-let cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);cards.forEach(c=>c.onclick=()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail').classList.add('open');document.getElementById('detail').scrollIntoView({behavior:'smooth'})});
-document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('open');
+const $=id=>document.getElementById(id);
+let cards=[...document.querySelectorAll('.card')],search=$('search'),chips=[...document.querySelectorAll('.chip')],empty=$('empty'),filter='all';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const tags=(card.dataset.tags||'').split(' ');const title=(card.dataset.title||'').toLowerCase();const visible=(filter==='all'||tags.includes(filter))&&(!q||title.includes(q));card.style.display=visible?'':'none';if(visible)shown++});empty.style.display=shown?'none':'block'}
+chips.forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;chips.forEach(chip=>chip.classList.toggle('active',chip===button));update()}));
+search.addEventListener('input',update);
+$('close').addEventListener('click',()=>{$('detail').classList.remove('open')});
+function parseGenres(value){if(Array.isArray(value))return value;if(!value)return[];try{const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:[String(parsed)]}catch{return String(value).split(/[،,]/).map(x=>x.trim()).filter(Boolean)}}
+function addMeta(text){if(!text)return;const span=document.createElement('span');span.textContent=text;$('detail-meta').append(span)}
+async function openAnime(item){
+ $('detail-title').textContent=item.title_ar||item.title_original||'أنمي';
+ $('detail-synopsis').textContent=item.synopsis||'لا يتوفر وصف لهذا العمل حالياً.';
+ $('detail-meta').replaceChildren();
+ if(item.release_year)addMeta('سنة الإصدار: '+item.release_year);
+ if(item.status)addMeta(item.status==='ongoing'?'مستمر':item.status==='completed'?'مكتمل':item.status==='upcoming'?'قادم':'الحالة غير محددة');
+ if(item.rating)addMeta('★ '+item.rating+'/10');
+ parseGenres(item.genres).forEach(addMeta);
+ $('detail-episodes').replaceChildren();
+ const loading=document.createElement('div');loading.className='empty-state';loading.textContent='جارٍ تحميل الحلقات…';$('detail-episodes').append(loading);
+ $('detail').classList.add('open');$('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+ try{
+  const response=await fetch('/api/episodes?anime_id='+encodeURIComponent(item.id));
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'تعذر تحميل الحلقات.');
+  const episodes=Array.isArray(data.items)?data.items:[];
+  $('detail-episodes').replaceChildren();
+  if(!episodes.length){const note=document.createElement('div');note.className='empty-state';note.textContent='لم تتم إضافة حلقات لهذا الأنمي بعد. ستظهر هنا بمجرد إضافتها من لوحة الإدارة.';$('detail-episodes').append(note);return}
+  let currentSeason=null;
+  episodes.forEach(episode=>{
+   const season=Number(episode.season_number)||1;
+   if(season!==currentSeason){currentSeason=season;const heading=document.createElement('h5');heading.className='episode-season';heading.textContent='الموسم '+season;$('detail-episodes').append(heading)}
+   const row=document.createElement('div');row.className='episode-row';
+   const info=document.createElement('div');
+   const name=document.createElement('div');name.className='episode-name';name.textContent=episode.title||('الحلقة '+episode.episode_number);
+   const number=document.createElement('div');number.className='episode-number';number.textContent='الحلقة '+episode.episode_number;
+   info.append(name,number);row.append(info);
+   const link=document.createElement('a');link.className='watch-link';link.textContent='مشاهدة الحلقة';link.href=episode.video_url;link.target='_blank';link.rel='noopener noreferrer';row.append(link);
+   $('detail-episodes').append(row);
+  });
+ }catch(error){$('detail-episodes').replaceChildren();const note=document.createElement('div');note.className='empty-state';note.textContent=error.message;$('detail-episodes').append(note)}
+}
 async function loadAnimeFromDatabase(){
-  try{
-    const response=await fetch('/api/catalog?type=anime&limit=50');
-    if(!response.ok)return;
-    const data=await response.json();
-    if(!Array.isArray(data.items)||data.items.length===0)return;
-    const grid=document.getElementById('grid');
-    grid.replaceChildren();
-    data.items.forEach(item=>{
-      const card=document.createElement('article');
-      card.className='card';
-      card.dataset.title=item.title_ar||item.title_original||'';
-      card.dataset.tags='all';
-      const poster=document.createElement('div');
-      poster.className='poster';
-      if(item.cover_url){
-        const img=document.createElement('img');
-        img.src=item.cover_url;img.alt=item.title_ar||'غلاف الأنمي';
-        img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';
-        poster.replaceChildren(img);
-      }
-      const badge=document.createElement('span');
-      badge.textContent=item.release_year||'أنمي';
-      poster.append(badge);
-      const body=document.createElement('div');body.className='card-body';
-      const title=document.createElement('h3');title.textContent=item.title_ar||item.title_original||'بدون عنوان';
-      const meta=document.createElement('div');meta.className='meta';
-      let genres=item.genres||'';
-      try{if(typeof genres==='string'&&genres.startsWith('['))genres=JSON.parse(genres).join(' · ')}catch{}
-      meta.textContent=genres||'أنمي';
-      body.append(title,meta);card.append(poster,body);
-      card.addEventListener('click',()=>{
-        document.getElementById('detail-title').textContent=title.textContent;
-        document.getElementById('detail').classList.add('open');
-        document.getElementById('detail').scrollIntoView({behavior:'smooth'});
-      });
-      grid.append(card);
-    });
-    cards=[...grid.querySelectorAll('.card')];
-    chips.forEach(b=>b.dataset.filter==='all'?b.classList.add('active'):b.classList.remove('active'));
-    filter='all';update();
-  }catch(error){console.warn('تعذر تحميل مكتبة الأنمي:',error)}
+ try{
+  const response=await fetch('/api/catalog?type=anime&limit=100');
+  if(!response.ok)throw new Error('تعذر تحميل مكتبة الأنمي.');
+  const data=await response.json();
+  const items=Array.isArray(data.items)?data.items:[];
+  const grid=$('grid');grid.replaceChildren();
+  if(!items.length){const note=document.createElement('div');note.className='empty-state';note.textContent='لم تتم إضافة أنميات إلى المكتبة بعد. ترقبوا إضافتها قريباً.';grid.append(note);cards=[];empty.style.display='none';return}
+  items.forEach(item=>{
+   const card=document.createElement('article');card.className='card';card.dataset.title=item.title_ar||item.title_original||'';card.dataset.tags='all';
+   const poster=document.createElement('div');poster.className='poster';
+   if(item.cover_url){const img=document.createElement('img');img.src=item.cover_url;img.alt=item.title_ar||'غلاف الأنمي';img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';poster.replaceChildren(img)}
+   const badge=document.createElement('span');badge.textContent=item.release_year||'أنمي';poster.append(badge);
+   const body=document.createElement('div');body.className='card-body';
+   const title=document.createElement('h3');title.textContent=item.title_ar||item.title_original||'بدون عنوان';
+   const meta=document.createElement('div');meta.className='meta';meta.textContent=parseGenres(item.genres).join(' · ')||'أنمي';
+   body.append(title,meta);card.append(poster,body);card.addEventListener('click',()=>openAnime(item));grid.append(card);
+  });
+  cards=[...grid.querySelectorAll('.card')];chips.forEach(button=>button.classList.toggle('active',button.dataset.filter==='all'));filter='all';update();
+ }catch(error){console.warn('تعذر تحميل مكتبة الأنمي:',error)}
 }
 loadAnimeFromDatabase();
 </script></body></html>
