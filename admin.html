@@ -29,7 +29,17 @@
 <label for="synopsis">القصة / الوصف</label><textarea id="synopsis"></textarea>
 <button id="save">حفظ العمل</button><button id="reset" class="secondary">مسح الحقول</button>
 </section>
-<section class="panel"><h2>المحتوى المسجل</h2><div id="list" class="muted">اضغط «تحميل القائمة» لعرض السجلات.</div></section>
+<section class="panel">
+<h2>إدارة الحلقات</h2>
+<p class="muted">أضف حلقات الأنمي باستخدام روابط فيديو تستضيفها خدمة مسموح بها.</p>
+<label for="ep-anime">الأنمي</label><select id="ep-anime"></select>
+<div class="row"><div><label for="ep-season">الموسم</label><input id="ep-season" type="number" min="1" value="1"></div><div><label for="ep-number">رقم الحلقة</label><input id="ep-number" type="number" min="1"></div></div>
+<label for="ep-title">عنوان الحلقة</label><input id="ep-title">
+<label for="ep-url">رابط الفيديو</label><input id="ep-url" type="url" placeholder="https://...">
+<label for="ep-synopsis">وصف الحلقة</label><textarea id="ep-synopsis"></textarea>
+<button id="ep-save">إضافة الحلقة</button><button id="ep-clear" class="secondary">مسح الحقول</button>
+<div id="ep-status" class="status"></div><div id="ep-list" class="muted"></div>
+</section>\n<section class="panel"><h2>المحتوى المسجل</h2><div id="list" class="muted">اضغط «تحميل القائمة» لعرض السجلات.</div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id), fields=["title_ar","title_original","release_year","rating","genres","anime_status","runtime_minutes","cover_url","synopsis"];
