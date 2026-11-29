@@ -51,8 +51,11 @@ export async function onRequest({ request, env }) {
       }
       sql += " ORDER BY updated_at DESC, id DESC LIMIT ?";
       values.push(limit);
+      const countSql = `SELECT COUNT(*) AS total FROM ${type}${q ? " WHERE title_ar LIKE ? OR title_original LIKE ? OR synopsis LIKE ?" : ""}`;
+      const countValues = q ? [`%${q}%`, `%${q}%`, `%${q}%`] : [];
+      const totalRow = await env.DB.prepare(countSql).bind(...countValues).first();
       const { results = [] } = await env.DB.prepare(sql).bind(...values).all();
-      return json({ items: results, count: results.length, type });
+      return json({ items: results, count: Number(totalRow?.total || 0), type });
     } catch (error) {
       return json({ error: "تعذر تحميل المحتوى من قاعدة البيانات.", detail: error.message }, 500);
     }
