@@ -63,7 +63,9 @@ const originalLoadCatalog = load;
 load = async function(){
   await originalLoadCatalog();
   try {
-    const d = await api("&limit=100");
+    const response = await fetch("/api/catalog?type=anime&limit=100", {headers: headers()});
+    const d = await response.json();
+    if (!response.ok) throw new Error(d.error || "تعذر تحميل قائمة الأنميات");
     const select = $("ep-anime");
     const previous = select.value;
     select.replaceChildren();
