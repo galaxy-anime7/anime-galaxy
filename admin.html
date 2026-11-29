@@ -91,7 +91,7 @@ let adminKey="",catalogItems=[],animeItems=[];
 const catalogFields=["title_ar","title_original","release_year","rating","genres","anime_status","runtime_minutes","cover_url","synopsis"];
 function setStatus(id,msg,kind=""){const el=$(id);el.textContent=msg;el.className="status "+kind}
 function headers(){return {"Content-Type":"application/json","X-Admin-Key":adminKey}}
-async function api(path,options={}){const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await response.json().catch(()=>({error:"استجابة غير مفهومة من الخادم"}));if(!response.ok)throw new Error(data.error||"فشل الطلب");return data}
+async function api(path,options={}){const response=await fetch(path,{...options,headers:{...headers(),...(options.headers||{})}});const data=await response.json().catch(()=>({error:"استجابة غير مفهومة من الخادم"}));if(!response.ok){const details=[data.error||"فشل الطلب",data.detail].filter(Boolean).join(" — ");throw new Error(details)}return data}
 function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));if(name==="catalog")loadCatalog();if(name==="episodes")loadAnimeOptions()}
 document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
