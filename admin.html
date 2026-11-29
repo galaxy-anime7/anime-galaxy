@@ -143,9 +143,10 @@ $("ep-save").onclick = async () => {
       video_url: $("ep-url").value,
       synopsis: $("ep-synopsis").value
     };
-    await episodeRequest(body.anime_id, editingEpisodeId ? "PUT" : "POST", editingEpisodeId, body);
+    const wasEditing = Boolean(editingEpisodeId);
+    await episodeRequest(body.anime_id, wasEditing ? "PUT" : "POST", editingEpisodeId, body);
     clearEpisodeForm();
-    $("ep-status").textContent = editingEpisodeId ? "تم تحديث الحلقة." : "تمت إضافة الحلقة.";
+    $("ep-status").textContent = wasEditing ? "تم تحديث الحلقة." : "تمت إضافة الحلقة.";
     await loadEpisodes();
   } catch(e) { $("ep-status").textContent = e.message; }
 };
