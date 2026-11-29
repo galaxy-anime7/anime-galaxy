@@ -56,4 +56,98 @@ function editItem(x){$("id").value=x.id; $("title_ar").value=x.title_ar||"";$("t
 async function deleteItem(id,name){if(!confirm("هل تريد حذف «"+name+"» نهائياً؟"))return;try{await api("&id="+id,{method:"DELETE"});message("تم الحذف.");load()}catch(e){message(e.message)}}
 $("save").onclick=async()=>{try{if(!$("title_ar").value.trim())throw Error("أدخل العنوان العربي أولاً.");const id=$("id").value;await api(id?"&id="+id:"",{method:id?"PUT":"POST",body:JSON.stringify(payload())});message(id?"تم تحديث العمل.":"تمت إضافة العمل.");reset();load()}catch(e){message(e.message)}};
 $("load").onclick=load;$("reset").onclick=reset;$("type").onchange=()=>{reset();toggleType();$("list").textContent="اضغط «تحميل القائمة» لعرض السجلات."};toggleType();
+
+/* Episode management: load, edit and delete */
+let editingEpisodeId = "";
+const originalLoadCatalog = load;
+load = async function(){
+  await originalLoadCatalog();
+  try {
+    const d = await api("&limit=100");
+    const select = $("ep-anime");
+    const previous = select.value;
+    select.replaceChildren();
+    d.items.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = item.title_ar;
+      select.append(option);
+    });
+    if ([...select.options].some(o => o.value === previous)) select.value = previous;
+    await loadEpisodes();
+  } catch(e) { $("ep-status").textContent = e.message; }
+};
+async function episodeRequest(animeId, method="GET", id="", body=null) {
+  const endpoint = "/api/episodes?anime_id=" + encodeURIComponent(animeId) + (id ? "&id=" + encodeURIComponent(id) : "");
+  const response = await fetch(endpoint, {
+    method,
+    headers: {...headers(), ...(body ? {"Content-Type":"application/json"} : {})},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = await response.json().catch(()=>({error:"استجابة غير مفهومة"}));
+  if (!response.ok) throw new Error(data.error || "فشل طلب الحلقات");
+  return data;
+}
+async function loadEpisodes(){
+  const animeId = $("ep-anime").value;
+  $("ep-list").replaceChildren();
+  if (!animeId) { $("ep-list").textContent = "أضف أنمياً أولاً."; return; }
+  try {
+    const data = await episodeRequest(animeId);
+    if (!data.items?.length) { $("ep-list").textContent = "لا توجد حلقات لهذا الأنمي."; return; }
+    data.items.forEach(ep => {
+      const row = document.createElement("div"); row.className = "item";
+      const info = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = "م" + ep.season_number + " · ح" + ep.episode_number + " — " + ep.title;
+      const meta = document.createElement("div"); meta.className = "muted";
+      meta.textContent = ep.video_url;
+      info.append(title,meta);
+      const actions = document.createElement("div");
+      const edit = document.createElement("button"); edit.className = "secondary"; edit.textContent = "تعديل";
+      edit.onclick = () => {
+        editingEpisodeId = String(ep.id);
+        $("ep-anime").value = String(ep.anime_id);
+        $("ep-season").value = ep.season_number;
+        $("ep-number").value = ep.episode_number;
+        $("ep-title").value = ep.title || "";
+        $("ep-url").value = ep.video_url || "";
+        $("ep-synopsis").value = ep.synopsis || "";
+        $("ep-save").textContent = "حفظ تعديل الحلقة";
+        $("ep-status").textContent = "تعديل الحلقة رقم " + ep.episode_number;
+      };
+      const del = document.createElement("button"); del.className = "danger"; del.textContent = "حذف";
+      del.onclick = async () => {
+        if (!confirm("هل تريد حذف هذه الحلقة نهائياً؟")) return;
+        try { await episodeRequest(ep.anime_id,"DELETE",ep.id); await loadEpisodes(); $("ep-status").textContent = "تم حذف الحلقة."; }
+        catch(e) { $("ep-status").textContent = e.message; }
+      };
+      actions.append(edit,del); row.append(info,actions); $("ep-list").append(row);
+    });
+  } catch(e) { $("ep-list").textContent = e.message; }
+}
+function clearEpisodeForm(){
+  editingEpisodeId = "";
+  ["ep-season","ep-number","ep-title","ep-url","ep-synopsis"].forEach(id => $(id).value = id === "ep-season" ? "1" : "");
+  $("ep-save").textContent = "إضافة الحلقة";
+}
+$("ep-anime").addEventListener("change",loadEpisodes);
+$("ep-clear").onclick = () => { clearEpisodeForm(); $("ep-status").textContent = ""; };
+$("ep-save").onclick = async () => {
+  try {
+    const body = {
+      anime_id: $("ep-anime").value,
+      season_number: $("ep-season").value,
+      episode_number: $("ep-number").value,
+      title: $("ep-title").value,
+      video_url: $("ep-url").value,
+      synopsis: $("ep-synopsis").value
+    };
+    await episodeRequest(body.anime_id, editingEpisodeId ? "PUT" : "POST", editingEpisodeId, body);
+    clearEpisodeForm();
+    $("ep-status").textContent = editingEpisodeId ? "تم تحديث الحلقة." : "تمت إضافة الحلقة.";
+    await loadEpisodes();
+  } catch(e) { $("ep-status").textContent = e.message; }
+};
+
 </script></body></html>
