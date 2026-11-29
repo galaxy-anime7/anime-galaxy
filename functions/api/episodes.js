@@ -4,8 +4,15 @@ export async function onRequest({request,env}) {
  const url=new URL(request.url);
  if(request.method==="GET"){
   const animeId=Number(url.searchParams.get("anime_id"));
-  if(!Number.isInteger(animeId)||animeId<1)return json({error:"anime_id غير صحيح."},400);
-  try{const {results=[]}=await env.DB.prepare("SELECT id, anime_id, season_number, episode_number, title, synopsis, video_url, created_at FROM episodes WHERE anime_id=? ORDER BY season_number, episode_number").bind(animeId).all();return json({items:results})}catch(e){return json({error:"تعذر تحميل الحلقات.",detail:e.message},500)}
+  try{
+   if(url.searchParams.get("summary")==="1"){
+    const total=await env.DB.prepare("SELECT COUNT(*) AS total FROM episodes").first();
+    return json({count:Number(total?.total||0)});
+   }
+   if(!Number.isInteger(animeId)||animeId<1)return json({error:"anime_id غير صحيح."},400);
+   const {results=[]}=await env.DB.prepare("SELECT id, anime_id, season_number, episode_number, title, synopsis, video_url, created_at FROM episodes WHERE anime_id=? ORDER BY season_number, episode_number").bind(animeId).all();
+   return json({items:results});
+  }catch(e){return json({error:"تعذر تحميل الحلقات.",detail:e.message},500)}
  }
  if(!["POST","PUT","DELETE"].includes(request.method))return json({error:"طريقة غير مدعومة."},405);
  if(!env.ADMIN_API_KEY)return json({error:"ADMIN_API_KEY غير مضبوط."},503);
