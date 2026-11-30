@@ -42,7 +42,7 @@ async function openAnimeDetails(item,name){
    const card=document.createElement('article');card.className='feature';
    const heading=document.createElement('b');heading.textContent='الموسم '+ep.season_number+' · الحلقة '+ep.episode_number;
    const desc=document.createElement('p');desc.textContent=ep.title||'حلقة';
-   const link=document.createElement('a');link.className='btn';link.href='/watch?id='+encodeURIComponent(ep.id);link.textContent='مشاهدة الحلقة';
+   const link=document.createElement('a');link.className='btn';link.href='/watch.html?id='+encodeURIComponent(ep.id);link.textContent='مشاهدة الحلقة';
    card.append(heading,desc,link);list.append(card);
   });
  }catch(error){list.replaceChildren();const p=document.createElement('p');p.className='note';p.textContent=error.message;list.append(p)}
