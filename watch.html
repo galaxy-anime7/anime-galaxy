@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a13"><title>مشاهدة الحلقة | مجرة الأنمي</title>
+<style>
+:root{color-scheme:dark;--bg:#090a13;--panel:#141629;--line:#30314c;--violet:#b39aff;--gold:#f4c76b;--text:#f5f3ff;--muted:#a6a6bf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#2b1948 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,Tahoma,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-weight:900;color:var(--violet);font-size:21px}.brand span{color:var(--gold)}a{color:var(--violet)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}.player{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}.player video,.player iframe{width:100%;height:100%;border:0;display:block}.player video{object-fit:contain}.status{color:var(--muted);line-height:1.8}.nav{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.nav a{padding:9px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none}@media(max-width:600px){.wrap{padding:12px}.panel{padding:12px}.top{align-items:flex-start;gap:12px;flex-direction:column}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ مجرة <span>الأنمي</span></div><a href="/">العودة إلى الرئيسية</a></header>
+<section class="panel"><h1 id="title">جارٍ تحميل الحلقة…</h1><div id="meta" class="status"></div><div id="player" class="player" aria-label="مشغل الحلقة"></div><p id="message" class="status" role="status">يرجى الانتظار.</p><div class="nav"><a id="home" href="/">الرئيسية</a><a id="anime" href="/">صفحة الأنمي</a></div></section>
+<p class="status">يعرض هذا المشغل الفيديو من المصدر الخارجي نفسه. يجب أن يسمح المصدر بالتضمين، وأن يكون لديك الحق في عرض المحتوى. بعض المواقع تمنع التشغيل داخل صفحات أخرى.</p>
+</main>
+<script>
+const q=new URLSearchParams(location.search),id=Number(q.get("id")),title=document.getElementById("title"),meta=document.getElementById("meta"),root=document.getElementById("player"),message=document.getElementById("message");
+function fail(t){message.textContent=t;title.textContent="تعذر تشغيل الحلقة"}
+function addVideo(url){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=url;root.append(v);message.textContent="إذا لم يبدأ التشغيل، فقد لا يدعم المصدر التشغيل المباشر في متصفحك."}
+function addFrame(url){const f=document.createElement("iframe");f.src=url;f.title=title.textContent;f.loading="lazy";f.allow="autoplay; fullscreen; picture-in-picture; encrypted-media";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";root.append(f);message.textContent="يتم عرض مشغل المصدر الخارجي. إذا ظهرت رسالة منع التضمين، استخدم رابط Embed الرسمي الذي يوفره المصدر."}
+async function start(){if(!Number.isInteger(id)||id<1){fail("معرّف الحلقة غير صحيح.");return}try{const r=await fetch("/api/episodes?id="+id);const d=await r.json();if(!r.ok||!d.item)throw Error(d.error||"الحلقة غير موجودة.");const e=d.item;title.textContent=e.title||"مشاهدة الحلقة";meta.textContent="الموسم "+e.season_number+" · الحلقة "+e.episode_number+(e.synopsis?" — "+e.synopsis:"");document.getElementById("anime").href="/#catalog";const u=new URL(e.video_url);if(!["http:","https:"].includes(u.protocol))throw Error("نوع الرابط غير مدعوم.");const path=u.pathname.toLowerCase();if(/\.(mp4|webm|ogv|m3u8)(?:$)/i.test(path)){addVideo(u.href)}else{addFrame(u.href)}}catch(err){fail(err.message||"حدث خطأ أثناء تحميل الحلقة.")}}
+start();
+</script></body></html>

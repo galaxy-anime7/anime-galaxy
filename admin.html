@@ -72,7 +72,8 @@ label{display:block;font-size:12px;color:#d1cde4;margin:12px 0 6px}input,textare
 <div><label for="episode-season">الموسم</label><input id="episode-season" type="number" min="1" value="1"></div>
 <div><label for="episode-number">رقم الحلقة *</label><input id="episode-number" type="number" min="1"></div>
 <div class="full"><label for="episode-title">عنوان الحلقة *</label><input id="episode-title" placeholder="مثال: بداية الرحلة"></div>
-<div class="full"><label for="episode-url">رابط الفيديو *</label><input id="episode-url" type="url" placeholder="https://..."></div>
+<div><label for="episode-url">رابط الفيديو أو التضمين *</label><input id="episode-url" type="url" placeholder="https://..." required></div>
+<div class="full hint">استخدم رابط تضمين رسمي (Embed) أو رابط ملف فيديو مباشر. قد لا تعمل روابط صفحات المشاهدة العادية إذا كان المصدر يمنع التضمين.</div>
 <div class="full"><label for="episode-synopsis">وصف الحلقة</label><textarea id="episode-synopsis"></textarea></div>
 </div>
 <div class="actions" style="margin-top:12px"><button class="btn" id="save-episode">حفظ الحلقة</button><button class="btn secondary" id="reset-episode">مسح الحقول</button></div><div id="episode-status" class="status"></div>

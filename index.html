@@ -17,7 +17,7 @@
 <div class="card" data-tags="action drama" data-title="هجوم العمالقة"><div class="poster"><span>دراما</span></div><div class="card-body"><h3>هجوم العمالقة</h3><div class="meta">أكشن · دراما</div></div></div>
 <div class="card" data-tags="adventure fantasy" data-title="ون بيس"><div class="poster"><span>مغامرة</span></div><div class="card-body"><h3>ون بيس</h3><div class="meta">مغامرة · فانتازيا</div></div></div>
 <div class="card" data-tags="action fantasy" data-title="سولو ليفلينغ"><div class="poster"><span>أكشن</span></div><div class="card-body"><h3>سولو ليفلينغ</h3><div class="meta">أكشن · فانتازيا</div></div></div>
-</div><div class="empty" id="empty">لم نعثر على عنوان مطابق.</div><div class="detail" id="detail"><h3 id="detail-title"></h3><p>هذه مساحة نموذجية لصفحة الأنمي: نبذة عن العمل، التصنيفات، معلومات الموسم، قائمة الحلقات وروابط المشاهدة الرسمية أو المحتوى الذي تملك حق نشره.</p><button class="btn alt" id="close">إغلاق التفاصيل</button></div></section>
+</div><div class="empty" id="empty">لم نعثر على عنوان مطابق.</div><div class="detail" id="detail"><h3 id="detail-title"></h3><p id="detail-description">نبذة عن العمل والحلقات المتاحة.</p><div id="detail-episodes" class="feature-grid"><p class="note">جارٍ تحميل الحلقات…</p></div><button class="btn alt" id="close">إغلاق التفاصيل</button></div></section>
 <section class="section" id="movies"><div class="section-head"><h2>أفلام الأنمي</h2><small>قسم مستقل للأفلام</small></div><div class="feature-grid"><div class="feature"><b>أفلام مميزة</b><p>واجهة لإبراز الأفلام المختارة ووصفها وتفاصيلها.</p></div><div class="feature"><b>أفلام حديثة</b><p>قائمة للأعمال التي أضيفت حديثاً إلى مكتبة الموقع.</p></div><div class="feature"><b>حسب التصنيف</b><p>تصفح الأفلام حسب المغامرة، الدراما، الخيال وغيرها.</p></div></div></section>
 <section class="section" id="news"><div class="section-head"><h2>أخبار المجرة</h2><small>آخر أخبار الأنمي والمانجا</small></div><div class="feature-grid"><div class="feature"><b>أخبار الأنمي</b><p>مواعيد العرض، المواسم الجديدة، والتحديثات.</p></div><div class="feature"><b>أخبار المانجا</b><p>إصدارات جديدة ومعلومات حول أعمال المانجا.</p></div><div class="feature"><b>مراجعات</b><p>مقالات وتقييمات يكتبها فريق الموقع وأعضاء المجتمع.</p></div></div></section>
 <section class="section" id="community"><div class="section-head"><h2>مجتمع مجرة الأنمي</h2></div><div class="feature-grid"><div class="feature"><b>نقاشات</b><p>مساحة لتبادل الآراء حول الأعمال والشخصيات.</p></div><div class="feature"><b>قوائم الأعضاء</b><p>شارك قائمة أنمياتك المفضلة واكتشف قوائم الآخرين.</p></div><div class="feature"><b>المنتدى الأصلي</b><p>يمكن ربط هذا القسم بمنتداك الحالي عبر رابط المنتدى.</p></div></div></section>
@@ -26,6 +26,27 @@
 <script>
 let cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);cards.forEach(c=>c.onclick=()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail').classList.add('open');document.getElementById('detail').scrollIntoView({behavior:'smooth'})});
 document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('open');
+async function openAnimeDetails(item,name){
+ const panel=document.getElementById('detail'),list=document.getElementById('detail-episodes');
+ document.getElementById('detail-title').textContent=name;
+ document.getElementById('detail-description').textContent=item.synopsis||'اختر حلقة لبدء المشاهدة.';
+ panel.classList.add('open');list.replaceChildren();
+ const loading=document.createElement('p');loading.className='note';loading.textContent='جارٍ تحميل الحلقات…';list.append(loading);
+ panel.scrollIntoView({behavior:'smooth'});
+ try{
+  const response=await fetch('/api/episodes?anime_id='+encodeURIComponent(item.id));
+  const data=await response.json();if(!response.ok)throw Error(data.error||'تعذر تحميل الحلقات');
+  list.replaceChildren();
+  if(!data.items||!data.items.length){const p=document.createElement('p');p.className='note';p.textContent='لا توجد حلقات منشورة لهذا الأنمي بعد.';list.append(p);return}
+  data.items.forEach(ep=>{
+   const card=document.createElement('article');card.className='feature';
+   const heading=document.createElement('b');heading.textContent='الموسم '+ep.season_number+' · الحلقة '+ep.episode_number;
+   const desc=document.createElement('p');desc.textContent=ep.title||'حلقة';
+   const link=document.createElement('a');link.className='btn';link.href='/watch.html?id='+encodeURIComponent(ep.id);link.textContent='مشاهدة الحلقة';
+   card.append(heading,desc,link);list.append(card);
+  });
+ }catch(error){list.replaceChildren();const p=document.createElement('p');p.className='note';p.textContent=error.message;list.append(p)}
+}
 async function loadAnimeFromDatabase(){
   try{
     const response=await fetch('/api/catalog?type=anime&limit=50');
@@ -57,11 +78,7 @@ async function loadAnimeFromDatabase(){
       try{if(typeof genres==='string'&&genres.startsWith('['))genres=JSON.parse(genres).join(' · ')}catch{}
       meta.textContent=genres||'أنمي';
       body.append(title,meta);card.append(poster,body);
-      card.addEventListener('click',()=>{
-        document.getElementById('detail-title').textContent=title.textContent;
-        document.getElementById('detail').classList.add('open');
-        document.getElementById('detail').scrollIntoView({behavior:'smooth'});
-      });
+      card.addEventListener('click',()=>openAnimeDetails(item,title.textContent));
       grid.append(card);
     });
     cards=[...grid.querySelectorAll('.card')];
