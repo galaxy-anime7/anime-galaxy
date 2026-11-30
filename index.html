@@ -18,13 +18,13 @@
 <div class="card" data-tags="adventure fantasy" data-title="ون بيس"><div class="poster"><span>مغامرة</span></div><div class="card-body"><h3>ون بيس</h3><div class="meta">مغامرة · فانتازيا</div></div></div>
 <div class="card" data-tags="action fantasy" data-title="سولو ليفلينغ"><div class="poster"><span>أكشن</span></div><div class="card-body"><h3>سولو ليفلينغ</h3><div class="meta">أكشن · فانتازيا</div></div></div>
 </div><div class="empty" id="empty">لم نعثر على عنوان مطابق.</div><div class="detail" id="detail"><h3 id="detail-title"></h3><p id="detail-description">نبذة عن العمل والحلقات المتاحة.</p><div id="detail-episodes" class="feature-grid"><p class="note">جارٍ تحميل الحلقات…</p></div><button class="btn alt" id="close">إغلاق التفاصيل</button></div></section>
-<section class="section" id="movies"><div class="section-head"><h2>أفلام الأنمي</h2><small>قسم مستقل للأفلام</small></div><div class="feature-grid"><div class="feature"><b>أفلام مميزة</b><p>واجهة لإبراز الأفلام المختارة ووصفها وتفاصيلها.</p></div><div class="feature"><b>أفلام حديثة</b><p>قائمة للأعمال التي أضيفت حديثاً إلى مكتبة الموقع.</p></div><div class="feature"><b>حسب التصنيف</b><p>تصفح الأفلام حسب المغامرة، الدراما، الخيال وغيرها.</p></div></div></section>
+<section class="section" id="movies"><div class="section-head"><h2>أفلام الأنمي</h2><small>من قاعدة بيانات الأفلام</small></div><div class="grid" id="movie-grid"></div><div class="empty" id="movie-empty">لا توجد أفلام مسجلة حالياً.</div><div class="detail" id="movie-detail"><h3 id="movie-detail-title"></h3><p id="movie-detail-description"></p><p class="meta" id="movie-detail-meta"></p><button class="btn alt" id="movie-detail-close">إغلاق التفاصيل</button></div></section>
 <section class="section" id="news"><div class="section-head"><h2>أخبار المجرة</h2><small>آخر أخبار الأنمي والمانجا</small></div><div class="feature-grid"><div class="feature"><b>أخبار الأنمي</b><p>مواعيد العرض، المواسم الجديدة، والتحديثات.</p></div><div class="feature"><b>أخبار المانجا</b><p>إصدارات جديدة ومعلومات حول أعمال المانجا.</p></div><div class="feature"><b>مراجعات</b><p>مقالات وتقييمات يكتبها فريق الموقع وأعضاء المجتمع.</p></div></div></section>
 <section class="section" id="community"><div class="section-head"><h2>مجتمع مجرة الأنمي</h2></div><div class="feature-grid"><div class="feature"><b>نقاشات</b><p>مساحة لتبادل الآراء حول الأعمال والشخصيات.</p></div><div class="feature"><b>قوائم الأعضاء</b><p>شارك قائمة أنمياتك المفضلة واكتشف قوائم الآخرين.</p></div><div class="feature"><b>المنتدى الأصلي</b><p>يمكن ربط هذا القسم بمنتداك الحالي عبر رابط المنتدى.</p></div></div></section>
-<p class="note">هذا نموذج واجهة تجريبي فقط، ولا يتضمن حسابات حقيقية أو قاعدة بيانات أو بث فيديو. استخدم المحتوى المرخّص أو الروابط الرسمية، وتأكد من حقوق التوزيع قبل نشر الحلقات.</p>
+<p class="note">تُحمّل بيانات الأنميات والأفلام من قاعدة بيانات الموقع. استخدم المحتوى المرخّص أو الروابط الرسمية، وتأكد من حقوق التوزيع قبل نشر الحلقات.</p>
 </main><footer>✦ مجرة الأنمي — Anime Galaxy ✦<br>عالمٌ من الحكايات، ومجتمعٌ يجمع محبي الأنمي.</footer>
 <script>
-let cards=[...document.querySelectorAll('.card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty');let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);cards.forEach(c=>c.onclick=()=>{document.getElementById('detail-title').textContent=c.dataset.title;document.getElementById('detail').classList.add('open');document.getElementById('detail').scrollIntoView({behavior:'smooth'})});
+let cards=[...document.querySelectorAll('#grid .card')], search=document.getElementById('search'), chips=[...document.querySelectorAll('.chip')], empty=document.getElementById('empty'), movieCards=[];let filter='all';function update(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(filter==='all'||c.dataset.tags.split(' ').includes(filter))&&(!q||c.dataset.title.toLowerCase().includes(q));c.style.display=ok?'':'none';if(ok)shown++});empty.style.display=shown?'none':'block';updateMovies()}function updateMovies(){let q=search.value.trim().toLowerCase(),shown=0;movieCards.forEach(c=>{let ok=!q||c.dataset.title.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('movie-empty').style.display=shown?'none':'block'}chips.forEach(b=>b.onclick=()=>{filter=b.dataset.filter;chips.forEach(x=>x.classList.toggle('active',x===b));update()});search.addEventListener('input',update);
 document.getElementById('close').onclick=()=>document.getElementById('detail').classList.remove('open');
 async function openAnimeDetails(item,name){
  const panel=document.getElementById('detail'),list=document.getElementById('detail-episodes');
@@ -86,5 +86,39 @@ async function loadAnimeFromDatabase(){
     filter='all';update();
   }catch(error){console.warn('تعذر تحميل مكتبة الأنمي:',error)}
 }
+async function loadMoviesFromDatabase(){
+  const grid=document.getElementById('movie-grid'),empty=document.getElementById('movie-empty');
+  try{
+    const response=await fetch('/api/catalog?type=movies&limit=50');
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'تعذر تحميل الأفلام');
+    grid.replaceChildren();movieCards=[];
+    (data.items||[]).forEach(item=>{
+      const card=document.createElement('article');card.className='card';card.dataset.title=item.title_ar||item.title_original||'';
+      const poster=document.createElement('div');poster.className='poster';
+      if(item.cover_url){const img=document.createElement('img');img.src=item.cover_url;img.alt=item.title_ar||'غلاف الفيلم';img.loading='lazy';img.style.cssText='width:100%;height:100%;object-fit:cover';poster.replaceChildren(img)}
+      const badge=document.createElement('span');badge.textContent=item.release_year||'فيلم';poster.append(badge);
+      const body=document.createElement('div');body.className='card-body';
+      const title=document.createElement('h3');title.textContent=item.title_ar||item.title_original||'بدون عنوان';
+      const meta=document.createElement('div');meta.className='meta';
+      let genres=item.genres||'';try{if(typeof genres==='string'&&genres.startsWith('['))genres=JSON.parse(genres).join(' · ')}catch{}
+      meta.textContent=[genres,item.runtime_minutes?item.runtime_minutes+' دقيقة':''].filter(Boolean).join(' · ')||'فيلم أنمي';
+      body.append(title,meta);card.append(poster,body);
+      card.addEventListener('click',()=>openMovieDetails(item,title.textContent));
+      grid.append(card);
+    });
+    movieCards=[...grid.querySelectorAll('.card')];updateMovies();
+  }catch(error){grid.replaceChildren();movieCards=[];empty.style.display='block';empty.textContent=error.message;console.warn('تعذر تحميل مكتبة الأفلام:',error)}
+}
+function openMovieDetails(item,name){
+  document.getElementById('movie-detail-title').textContent=name;
+  document.getElementById('movie-detail-description').textContent=item.synopsis||'لا يتوفر وصف لهذا الفيلم حالياً.';
+  document.getElementById('movie-detail-meta').textContent=[item.release_year||'',item.rating!=null?'التقييم '+item.rating+'/10':'',item.runtime_minutes?item.runtime_minutes+' دقيقة':''].filter(Boolean).join(' · ');
+  document.getElementById('movie-detail').classList.add('open');
+  document.getElementById('movie-detail').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('movie-detail-close').onclick=()=>document.getElementById('movie-detail').classList.remove('open');
+
 loadAnimeFromDatabase();
+loadMoviesFromDatabase();
 </script></body></html>
